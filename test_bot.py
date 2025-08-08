@@ -1,15 +1,22 @@
 import logging
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
-from aiogram.types import ChatMemberUpdated  # Добавлен этот импорт
+from aiogram.types import ChatMemberUpdated
+from dotenv import load_dotenv
 import sqlite3
 import asyncio
+import os
+
 
 # Настройка логирования
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-TOKEN = "8243957888:AAERTw4E0ARQvLIX1xme5pVxsECGB9rP_wU"
+# Загружаем переменные из .env
+load_dotenv()
+
+# Получаем токен
+TOKEN = os.getenv('BOT_TOKEN')  # Автоматически берет из .env
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
@@ -140,4 +147,5 @@ if __name__ == '__main__':
     except KeyboardInterrupt:
         logger.info("Бот остановлен")
     finally:
+
         conn.close()
